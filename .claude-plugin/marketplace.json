@@ -1,0 +1,19 @@
+{
+  "name": "agent-toolkit",
+  "id": "agent-toolkit",
+  "owner": {
+    "name": "Kelvin You"
+  },
+  "metadata": {
+    "description": "Reusable AI agent definitions and skills",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "agent-toolkit",
+      "source": "./",
+      "description": "Revamp team agents, code review, resume analysis, and more",
+      "version": "1.0.0"
+    }
+  ]
+}
