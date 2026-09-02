@@ -5,14 +5,14 @@
     "name": "Kelvin You"
   },
   "metadata": {
-    "description": "Reusable AI agent definitions and skills",
+    "description": "Reusable AI skills",
     "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "agent-toolkit",
       "source": "./",
-      "description": "Revamp team agents, code review, resume analysis, and more",
+      "description": "Code review, resume analysis, diagrams, and more",
       "version": "1.0.0"
     }
   ]

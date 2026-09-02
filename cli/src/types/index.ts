@@ -44,7 +44,7 @@ export interface InstalledSkill {
   tags: string[];
 }
 
-/** The .agent/registry.json schema */
+/** The .agents/registry.json schema */
 export interface SkillRegistry {
   /** Registry format version */
   version: string;

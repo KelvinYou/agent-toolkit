@@ -35,7 +35,7 @@ npm install -g skills
 
 ### `skills add <repo>`
 
-Fetch one or more skills from a GitHub repository and install them into `.agent/skills/<name>/`.
+Fetch one or more skills from a GitHub repository and install them into `.agents/skills/<name>/`.
 
 ```
 Options:
@@ -115,7 +115,7 @@ skills cache size    # show disk usage
 
 ```
 your-project/
-├── .agent/
+├── .agents/
 │   ├── registry.json          ← installed skill manifest
 │   └── skills/
 │       ├── github-pr-review/

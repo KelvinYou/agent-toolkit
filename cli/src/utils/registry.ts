@@ -7,11 +7,11 @@ const REGISTRY_VERSION = '1.0.0';
 // ─── Path Helpers ─────────────────────────────────────────────────────────────
 
 export function getRegistryPath(projectDir: string): string {
-  return path.join(projectDir, '.agent', 'registry.json');
+  return path.join(projectDir, '.agents', 'registry.json');
 }
 
 export function getAgentDir(projectDir: string): string {
-  return path.join(projectDir, '.agent');
+  return path.join(projectDir, '.agents');
 }
 
 // ─── Read / Write ─────────────────────────────────────────────────────────────

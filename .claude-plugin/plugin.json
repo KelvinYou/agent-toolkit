@@ -1,12 +1,12 @@
 {
   "name": "agent-toolkit",
-  "description": "Reusable AI agent definitions and skills — revamp team, code review, resume analysis, and more",
+  "description": "Reusable AI skills — code review, resume analysis, diagrams, and more",
   "version": "1.0.0",
   "author": {
     "name": "Kelvin You"
   },
   "license": "MIT",
-  "keywords": ["agents", "revamp", "code-review", "skills"],
+  "keywords": ["code-review", "diagramming", "skills"],
   "homepage": "https://github.com/KelvinYou/agent-toolkit",
   "repository": "https://github.com/KelvinYou/agent-toolkit.git"
 }

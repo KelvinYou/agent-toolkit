@@ -87,7 +87,7 @@ export async function removeSkillFiles(skillPath: string): Promise<void> {
  * Canonical install path for a skill inside a project.
  */
 export function getSkillInstallPath(projectDir: string, skillName: string): string {
-  return path.join(projectDir, '.agent', 'skills', skillName);
+  return path.join(projectDir, '.agents', 'skills', skillName);
 }
 
 // ─── File Resolution ─────────────────────────────────────────────────────────
