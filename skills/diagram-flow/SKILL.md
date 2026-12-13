@@ -12,7 +12,9 @@ description: >
   diagram rendering is broken", "add a flowchart", "why doesn't this mermaid
   diagram show up", "the arrows are wrong", "let's unify how we draw diagrams",
   and on any request to change a file that contains a ```mermaid fence, even when
-  the user does not use the word "diagram". Diagram correctness and portability
+  the user does not use the word "diagram". Also use it to render a polished
+  still or animated explainer figure (PNG, GIF, MP4, inlinable SVG) from a JSON
+  spec with the bundled diagram kit. Diagram correctness and portability
   only — it does not own commit writing or submodule integration.
 allowed-tools: Bash, Read, Glob, Grep, Edit, Write
 ---
@@ -180,6 +182,37 @@ For a **model-first** target:
 6. **Keep abstraction proportional.** With one consumer, keep types and layout
    local. Extract a shared package only after a second real consumer appears,
    and only the proven framework-independent seam.
+
+## Rendered explainer diagrams (kit)
+
+For a polished still or animated figure (README hero, docs page, slide, article
+figure), do not write Mermaid; use the spec-driven kit in
+`<diagram-flow-skill>/scripts/diagram-kit/`. It renders a JSON spec to a 2× PNG,
+a standalone editable HTML page, and, when nodes carry steps, a GIF and MP4.
+
+1. Pick the component by content shape from `references/diagram-components.md`;
+   copy its spec from `scripts/diagram-kit/components/` (or a starter from
+   `scripts/diagram-kit/examples/`) next to the artifact.
+2. Edit content only. The default theme is the colourful flat `classic` look;
+   `dark`, `paper` and `ink` are opt-in via `"theme"`. Style changes go in
+   `tokens.json`/`kit.js`, never in a spec.
+3. Render from the project folder:
+   ```bash
+   node <diagram-flow-skill>/scripts/diagram-kit/render.mjs <spec.json> <outDir> [--still|--lint]
+   ```
+   `--still` skips GIF/MP4; `--lint` checks meaning and geometry only and exits
+   1 on errors. Requirements: Playwright resolvable from the current folder or a
+   global install (`npm i -D playwright` or `@playwright/test`; the script says
+   so when it is missing), system Chrome (or `CHROME_PATH`, or Playwright's
+   Chromium), and `ffmpeg` for GIF/MP4.
+4. Read the lint lines, then open the PNG at full size; fix overlaps and
+   re-render. Keep spec and outputs together; never edit generated files.
+5. Optional: `bake-svg.mjs <name>.html <out.svg> --id=<unique>` bakes the
+   animation into one self-contained, inlinable SVG; `extract-svg.py` recovers a
+   spec from a baked SVG whose spec was lost.
+
+Spec fields, icon meanings, lint rules and acceptance checks:
+`references/diagram-visual-guide.md`. Do not copy them here.
 
 ## Resolving `<diagram-flow-skill>`
 

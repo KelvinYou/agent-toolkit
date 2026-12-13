@@ -1,0 +1,25 @@
+{
+  "title": { "text": "Retry with", "pill": "backoff", "size": 52 },
+  "subtitle": "A failed call waits, then tries again until the budget runs out.",
+  "subtitleSize": 22,
+  "footer": "Demo spec · diagram kit",
+  "grid": { "w": 1000, "y0": 260 },
+  "nodes": [
+    { "id": "req", "col": 0, "row": 0, "icon": "api", "label": "Request", "sub": "Client call" },
+    { "id": "call", "col": 1, "row": 0, "icon": "server", "label": "Call service", "sub": "One attempt" },
+    { "id": "ok", "col": 2, "row": 0, "icon": "decision", "label": "Succeeded?" },
+    { "id": "done", "col": 3, "row": 0, "icon": "check", "label": "Return", "sub": "Result to client" },
+    { "id": "left", "col": 2, "row": 1, "icon": "decision", "label": "Retries left?" },
+    { "id": "wait", "col": 1, "row": 1, "icon": "refresh", "label": "Back off", "sub": "Wait, then retry" },
+    { "id": "fail", "col": 3, "row": 1, "icon": "alert", "label": "Give up", "sub": "Surface the error" }
+  ],
+  "edges": [
+    { "from": "req", "to": "call" },
+    { "from": "call", "to": "ok" },
+    { "from": "ok", "to": "done", "label": "yes" },
+    { "from": "ok", "to": "left", "label": "no" },
+    { "from": "left", "to": "wait", "label": "yes" },
+    { "from": "wait", "to": "call" },
+    { "from": "left", "to": "fail", "label": "no", "kind": "failure" }
+  ]
+}
