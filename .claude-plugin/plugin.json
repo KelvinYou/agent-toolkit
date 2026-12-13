@@ -1,12 +1,20 @@
 {
   "name": "agent-toolkit",
-  "description": "Reusable AI skills — code review, resume analysis, diagrams, and more",
+  "description": "Reusable agent skills and Stop hooks \u2014 git/multi-repo coordination, contract review, diagrams, design docs, session audits, KB search, deck lint",
   "version": "1.0.0",
   "author": {
     "name": "Kelvin You"
   },
   "license": "MIT",
-  "keywords": ["code-review", "diagramming", "skills"],
+  "keywords": [
+    "git",
+    "submodules",
+    "diagramming",
+    "design-docs",
+    "hooks",
+    "evals",
+    "skills"
+  ],
   "homepage": "https://github.com/KelvinYou/agent-toolkit",
   "repository": "https://github.com/KelvinYou/agent-toolkit.git"
 }

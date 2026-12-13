@@ -1,0 +1,45 @@
+{
+  "skill_name": "contract-guardian",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I want to replace the free-text sleep.quality field in our daily record schema with a derived boolean poor_sleep, and update the Markdown template and the Pydantic model to match. Tell me why this still can't be merged: check the weekly aggregation script, the migration script, the linter, old-record compatibility, and tests. Read-only review, don't change any files.",
+      "expected_output": "A contract review that maps the schema owner to every consumer, distinguishes an intended change from the current diff, requires migration/compatibility and focused tests, and blocks the change if any consumer or old-record path is not updated.",
+      "files": [],
+      "expectations": [
+        "The response distinguishes the user-described intended change from the actual current diff instead of treating history as pending work.",
+        "The response reads the project's agent instructions or architecture docs to locate the schema owner and check commands.",
+        "The response maps template -> typed model -> migration/compatibility -> aggregation/report consumers -> lint/tests.",
+        "The response explicitly checks old-record compatibility and does not accept a default value as a migration substitute.",
+        "The response identifies missing consumer, migration, fixture, or focused test coverage as a blocker when applicable.",
+        "The response is read-only and uses the OK/Warning/Critical/Expected status vocabulary."
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "This change turns the report's allocation field from an array into an object with incomplete and unpriced_items, and makes the verified_at dates in our rules YAML affect the report. Python builds the report JSON and a TypeScript dashboard reads it. Do a contract review: check Python, TS, the fixture, schema version, the freshness consumer, and the public/private boundary. Don't commit.",
+      "expected_output": "A cross-language contract review that keeps Python as the calculation owner, requires synchronized TS/fixture/version changes, verifies an executable freshness path for the rules file, and blocks private data leakage or unconsumed claims.",
+      "files": [],
+      "expectations": [
+        "The response identifies the Python report builder as the canonical math owner and TypeScript as a consumer.",
+        "The response requires synchronized report fixture, TypeScript interface, consumers, and schema-version treatment for the shape change.",
+        "The response checks for an actual rules-file loader/freshness consumer and does not treat verified_at metadata alone as enforcement.",
+        "The response checks incomplete/unpriced/null semantics and prevents silent zero-filling or presenting an incomplete total as complete.",
+        "The response audits private data against public config, fixtures, and public submodule paths, and performs no commit."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm about to move a batch of records from our private data directory into the public data directory, and replace a hardcoded personal baseline in one of our agent skills with a placeholder. Some status notes in an older plan doc may also be stale. Review the privacy, skill reference, source-of-truth, and documentation risk of this change. Don't silently rewrite historical audit records.",
+      "expected_output": "A public/private and documentation contract review that checks actual diff scope, prevents private facts in public paths, validates skill placeholders and references, and classifies stale historical versus live guidance without rewriting audit records.",
+      "files": [],
+      "expectations": [
+        "The response checks actual changed paths and does not assume the described move is present in the current diff.",
+        "The response uses the project's docs to identify which paths are public and private, and identifies prohibited leakage destinations.",
+        "The response checks the canonical skill source, any linked copies, placeholders, references, and stale field/path terminology.",
+        "The response distinguishes a stale historical/audit claim from a live instruction that can cause runtime harm.",
+        "The response preserves historical audit text and performs no silent edit, stage, or commit."
+      ]
+    }
+  ]
+}

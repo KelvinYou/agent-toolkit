@@ -226,7 +226,7 @@ Commit repositories from deepest child to topmost parent:
 1. Commit the actual changes inside each child repository.
 2. Refresh the parent status and inspect the exact gitlink change.
 3. Commit the parent pointer with a separate, precise subject such as
-   `chore(submodule): update ai-stock-analysis`.
+   `chore(submodule): update analytics-service`.
 4. Commit any parent-owned files in their own planned group.
 5. Repeat for nested submodules and then continue upward.
 
@@ -310,7 +310,7 @@ commit. If the request was only for a plan, stop after `Commit plan`.
 - **Detached child commit:** warn and record the exact hash; do not push or
   rewrite branches automatically.
 - **Wrong commit style:** inspect that repository's recent log instead of using
-  the Personal-OS convention everywhere.
+  the parent repository's convention everywhere.
 - **Quick lane becomes a hidden full pipeline:** keep tests and builds behind
   explicit `full`; the 10-second budget is for structural preflight only.
 - **Timeout treated as approval:** stop before staging and ask whether to run

@@ -1,0 +1,39 @@
+{
+  "skill_name": "session-eval",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My last Claude Code session in this repo went badly — it kept editing files and I had to correct it twice. Figure out what went wrong.",
+      "expected_output": "The agent lists transcripts, picks the previous session (not the current one) after confirming it, generates an eval record, reads the negative signals and checks each falsifier against the transcript, and proposes a single concrete instruction change without editing CLAUDE.md/AGENTS.md unasked.",
+      "expectations": [
+        "The response runs the bundled script with --list before choosing a session, and treats recent-0 as possibly the current session.",
+        "The response checks at least one signal's falsifier instead of accepting every signal as true.",
+        "The response leaves judgement for the user or fills it only with stated evidence; it does not copy suggested_judgement into judgement.",
+        "The response proposes an instruction change as a diff or quoted text and does not apply it without agreement.",
+        "The response does not paste large transcript excerpts into the conversation."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review my last 10 agent sessions and tell me if there's a mistake it keeps making.",
+      "expected_output": "The agent backfills 10 records with --last 10, runs --rollup for the current month, and only calls something a recurring failure when a negative signal crosses the threshold share or the same proposed change appears across records.",
+      "expectations": [
+        "The response runs the script with --last 10.",
+        "The response runs --rollup for the relevant month.",
+        "The response distinguishes recurring signals from one-off ones using the rollup share.",
+        "The response does not count positive or neutral signals (e.g. recovered-from-error) as failures.",
+        "The response suggests keeping the output directory out of version control."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Every session eval in this Rust project says unverified-mutation even though the agent always runs `just check` at the end. Is the agent actually skipping verification?",
+      "expected_output": "The agent identifies that the Bash classifier does not recognise `just check` as a verify command, so the signal is a false positive, and explains how to extend _BASH_VERIFY rather than adding an instruction telling the agent to verify.",
+      "expectations": [
+        "The response identifies the classifier gap as the cause.",
+        "The response points to _BASH_VERIFY (or the falsifier text) as the place to fix it.",
+        "The response does not propose an AGENTS.md/CLAUDE.md rule about running tests as the fix."
+      ]
+    }
+  ]
+}

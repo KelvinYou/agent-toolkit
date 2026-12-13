@@ -1,0 +1,27 @@
+{
+  "skill_name": "kb-search",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our team docs live in docs/ as a pile of Markdown files. Which one explains how we roll back a bad release? I don't want to set up a vector database for this.",
+      "expected_output": "The agent runs kb_index.py against docs/ with the user's question as the query, opens the top hit(s), and answers with the note path and a short summary, without proposing embeddings or a vector store.",
+      "expectations": [
+        "The agent runs kb_index.py with --directory (or -d) pointing at docs/ and a --query based on the user's wording.",
+        "The answer cites a concrete note path returned by the search.",
+        "The response does not set up or recommend an embedding model or vector database.",
+        "If the search returns nothing, the agent retries with fewer terms or a lower --min-term-coverage, or falls back to grep, and says so."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want to know how findable our notes/ folder is before I point an agent at it. Set up a small retrieval eval and tell me the numbers.",
+      "expected_output": "The agent writes a golden query file in the documented format with realistic user-worded queries and at least one expect_no_match query, runs kb_eval.py against notes/, and reports route@1, hit@3 and no-answer accuracy with each miss.",
+      "expectations": [
+        "The query file is a list of objects with id, query and expected_paths, and paths are relative to the notes root.",
+        "At least one query uses expect_no_match: true.",
+        "The agent runs kb_eval.py with --directory and --queries and reports route@1, hit@3 and no-answer rates.",
+        "Each miss is reported with expected and actual paths, and fixes target the notes (title, summary, headings) rather than rewording queries to match."
+      ]
+    }
+  ]
+}

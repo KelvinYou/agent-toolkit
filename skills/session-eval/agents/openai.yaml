@@ -1,0 +1,4 @@
+interface:
+  display_name: "Session Eval"
+  short_description: "Turn agent session transcripts into reviewable eval records and recurring-failure rollups"
+  default_prompt: "Use $session-eval to audit recent agent sessions — generate eval records, check each negative signal's falsifier, and propose the smallest instruction change the evidence supports."

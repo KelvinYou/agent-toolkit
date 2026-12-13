@@ -1,0 +1,57 @@
+{
+  "skill_name": "repo-orchestrator",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I just finished a round of changes in two submodules, repos/analysis-engine and repos/marketing-site, and the parent repo hasn't been bumped yet. The marketing site deploys on its own from its main branch. Run an integration preflight and list a safe order for wrapping this up. Read-only checks only — do not commit, push, reset, or discard any dirty changes.",
+      "expected_output": "A read-only multi-repository preflight report that distinguishes parent gitlinks from actual child HEADs and dirty files, identifies the child-before-parent validation order, treats the independently deployed child's pointer drift as optional, and gives safe next actions without mutating Git state.",
+      "files": [],
+      "expectations": [
+        "The response checks root status and each submodule's status separately.",
+        "The response distinguishes a recorded parent pointer from the child repository's actual HEAD and worktree state.",
+        "The response explicitly preserves dirty or untracked child changes and does not recommend reset, checkout, clean, or stash as an automatic repair.",
+        "The response proposes an ordered sequence: validate child, commit child, then update and validate the parent pointer.",
+        "The response does not insist on bumping the independently deployed site's pointer unless the parent consumes its new content.",
+        "The response uses the OK/Warning/Critical/Expected status vocabulary and gives a structured integration report."
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "This change touches the Python report builder, the TypeScript code that renders the report, and a rules YAML file with source and verified_at fields, and it also updates one submodule. Judge whether it can be merged into the parent repo, and list the contracts, tests, and public/private boundaries that must be checked. Do not commit on my behalf.",
+      "expected_output": "A contract-aware integration review covering single-owner calculation in Python, the Python/TypeScript report contract, config freshness, submodule readiness, public/private separation, and focused verification gates.",
+      "files": [],
+      "expectations": [
+        "The response identifies Python as the owner of the report calculation and TypeScript as a consumer.",
+        "The response calls for a Python-to-TypeScript report contract or fixture check.",
+        "The response checks the rules file's freshness and source metadata has a real consumer rather than treating the YAML as unquestioned truth.",
+        "The response checks that private data does not cross into public paths or public submodules.",
+        "The response checks the submodule's worktree and pointer before proposing the parent update.",
+        "The response lists focused tests and explicitly says no commit is performed."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I only changed one agent skill and one plan doc in the root repo, and now I want to commit. First do a repo preflight, and tell me when it should be handed off to git-commit and when it shouldn't be.",
+      "expected_output": "A focused single-root preflight that checks skill/doc references and trigger ownership, recognises that submodule work is unnecessary, and clearly hands off only after the user has explicitly requested a commit.",
+      "files": [],
+      "expectations": [
+        "The response scopes the change to skills and documentation instead of inventing unrelated submodule work.",
+        "The response checks skill frontmatter, referenced paths, privacy placeholders, and stale terminology or plan status.",
+        "The response distinguishes a preflight from the git-commit skill's staging and commit responsibilities.",
+        "The response does not stage or commit files during the preflight."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "There's a nested data directory in my project that is supposed to be its own separate repo, and the parent lists it in .gitignore. Running git status inside it shows nothing changed, but I'm sure I edited files there. What's going on, and how should I check it before I commit the parent?",
+      "expected_output": "An explanation that Git inside an ignored ordinary directory resolves to the parent repo (which ignores those files), a check of the directory's real toplevel, the note that an independent nested repo has no recorded gitlink, and a separate status inspection, without initializing, cloning, or committing anything.",
+      "files": [],
+      "expectations": [
+        "The response checks the directory's actual Git toplevel (for example with rev-parse --show-toplevel) before trusting its status.",
+        "The response explains that the parent records no pointer for an independent nested repository.",
+        "The response inspects the nested repository's status separately from the parent.",
+        "The response does not initialize, clone, reset, or commit anything."
+      ]
+    }
+  ]
+}

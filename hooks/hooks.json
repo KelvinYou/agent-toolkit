@@ -1,0 +1,23 @@
+{
+  "description": "Stop-hook gates: project checks for files changed this session (opt-in via .claude/verify-hook.json) and deck lint for .pptx files changed this session.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/deck_hook.py\"",
+            "timeout": 30,
+            "statusMessage": "Checking changed decks..."
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/verify_hook.py\"",
+            "timeout": 300,
+            "statusMessage": "Verifying files changed this session..."
+          }
+        ]
+      }
+    ]
+  }
+}
