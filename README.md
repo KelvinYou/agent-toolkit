@@ -20,6 +20,7 @@ Point Claude Code at this repo as a plugin marketplace, then enable it — see `
 | Skill | Purpose |
 |---|---|
 | `design-doc` | Sizes and drafts the right planning doc — implementation plan, lite/full design doc, or ADR |
+| `doc-writing` | Writes and fixes documents using rules drawn from a running log of past corrections |
 | `diagram-flow` | Owns the diagram layer — Mermaid lint, MDX diagrams, model-first pipelines, and a spec-driven render kit for PNG/GIF explainer figures |
 | `git-commit` | Coordinates atomic, safe Git commits across a repo and its submodule graph |
 | `repo-orchestrator` | Read-only multi-repo integration checks — pointers, dirty state, child-before-parent order — then hands off to `git-commit` |

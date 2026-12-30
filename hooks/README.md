@@ -15,7 +15,10 @@ as unverified. Requires `python3` (3.9+) on `PATH`; no third-party packages.
 session transcript. A deck that git tracks with content unchanged from `HEAD`
 is skipped, because a clone or checkout refreshes mtimes. The verify hook also
 counts every file in commits made since the session started, so committing
-does not skip the gate.
+does not skip the gate. It then keeps only files the session edited with an edit
+tool or named by project-relative path in a Bash command, so another session in
+the same checkout does not trigger it. A file changed only by a script that the
+session ran without naming the file is missed.
 
 ## verify-hook config
 

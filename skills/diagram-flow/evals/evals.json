@@ -62,6 +62,26 @@
         "The response installs or copies the checker into the repository being gated.",
         "The response notes that a parse-only gate misses valid-but-wrong Mermaid."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Here are my notes on our approval flow (pasted in Chinese). Turn them into an interactive page for my English-speaking team.",
+      "expected_output": "Every visible string on the page is in English, with code identifiers unchanged, while the chat reply stays in the user's chat language.",
+      "expectations": [
+        "All headings, labels, buttons, log lines and table text on the page are English.",
+        "Code identifiers, file paths and line references are copied unchanged.",
+        "The page is not translated back into the language of the source notes."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Draw the 'expected vs actual' comparison as a chart on the explainer page.",
+      "expected_output": "Labelled boxes are laid out with HTML flex/grid, or SVG with measured text, so labels stay inside their boxes; the page is then rendered at desktop, tablet and phone widths and any overflow is fixed before handover.",
+      "expectations": [
+        "No label is placed in a fixed-width SVG box without measuring the text.",
+        "The page is screenshotted or DOM-checked at about 1280, 760 and 390 px before the agent says it is done.",
+        "The agent reports the overlap check result instead of claiming a clean layout without rendering it."
+      ]
     }
   ]
 }

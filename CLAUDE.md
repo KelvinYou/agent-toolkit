@@ -12,6 +12,7 @@ cli/             — Node.js CLI for skill management (npm package)
 
 ## Skills
 - `design-doc` — Adaptive planning/design docs (plan, design-lite, design-full, ADR)
+- `doc-writing` — Document writing rules plus the correction log behind them
 - `diagram-flow` — Diagram layer: Mermaid lint, MDX diagrams, model-first pipelines, render kit
 - `git-commit` — Safe atomic commits across a repo and its submodules
 - `repo-orchestrator` — Multi-repo integration checks before commit

@@ -52,6 +52,18 @@
         "The response inspects the nested repository's status separately from the parent.",
         "The response does not initialize, clone, reset, or commit anything."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Sync everything with the remote. One submodule is eight commits behind and has four staged files that overlap the incoming changes. The private nested repo fails authentication in this shell.",
+      "expected_output": "A compact report from one batched preflight. It fast-forwards only what is safe, lists the four overlaps without attempting that merge, and reports the authentication failure as a blocker while finishing the other repositories.",
+      "files": [],
+      "expectations": [
+        "Runs the remote sync preflight with --fetch before any fast-forward.",
+        "Lists the four staged overlaps and does not merge in that submodule.",
+        "Continues with other repositories while the authentication problem is open.",
+        "Leaves staged files, untracked files and submodule pointers alone unless explicitly authorized."
+      ]
     }
   ]
 }

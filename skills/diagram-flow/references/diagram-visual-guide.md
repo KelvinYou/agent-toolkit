@@ -1,11 +1,13 @@
 # Explainer Diagram and Live Diagram Guide
 
+Use this guide when choosing the bundled explainer kit. Other diagram formats and visual styles may suit other tasks.
+
 - Scope: every process, architecture or flow diagram rendered with the kit, still or animated (GIF/MP4), for pages, slides, docs and READMEs.
 - Paths below are relative to `<diagram-flow-skill>/scripts/diagram-kit/` unless they say otherwise.
 - Single source of truth: **style values live in [`tokens.json`](../scripts/diagram-kit/tokens.json)** (colours, sizes, fonts, timing); **drawing code lives in [`kit.js`](../scripts/diagram-kit/kit.js)** (icons, panels, arrows, badges, animation). To change the look, edit those two files and re-render; do not restyle individual diagrams by hand. This guide holds the rules and the workflow only, so it does not duplicate any number.
 - The default look is the colourful flat `classic` theme. `dark`, `paper` and `ink` exist in `tokens.json` as opt-in themes; set `"theme"` in a spec only when the user asks for one. Do not imitate third-party diagram brands.
 
-## Workflow (always use this for diagrams)
+## Bundled kit workflow
 
 0. Pick a component from [diagram components](diagram-components.md) by content shape (flow, snake, funnel, loop, swimlane, rail, compare, hub, grid), copy it, and edit. Otherwise pick a starting spec: landscape → [`examples/service-delivery.spec.json`](../scripts/diagram-kit/examples/service-delivery.spec.json) (animated); **portrait (1200×1600) → [`examples/post-portrait.spec.json`](../scripts/diagram-kit/examples/post-portrait.spec.json)**, a generic three-stage template; branching flowchart → [`examples/grid-flow.spec.json`](../scripts/diagram-kit/examples/grid-flow.spec.json). Worked examples of the meaning rules: `examples/state-machine.spec.json` (no badges, entry/end markers, three edge kinds), `examples/cache-eviction.spec.json` (swimlane with async and failure edges, gutter routing) and `examples/layered-request.spec.json` (badges on the request only, `depends` edges for a shared contract).
 1. Write a spec: copy the chosen spec next to the artifact (docs asset folder, page folder) and edit the content.

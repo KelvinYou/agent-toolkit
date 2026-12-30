@@ -3,7 +3,8 @@ name: repo-orchestrator
 description: >
   Coordinate multi-repository development: a parent repository with Git
   submodules, nested independent repositories, and child repos that deploy on
-  their own. Use this skill whenever the user asks to sync or bump submodules,
+  their own. Use this skill whenever the user asks to sync the workspace with its
+  remotes, sync or bump submodules,
   check whether a parent pointer is correct, prepare a release or integration
   check, review whether a cross-repo change is safe to commit, finish work
   spread across several repositories, inspect dirty submodule state, explain
@@ -47,9 +48,9 @@ commit writing.
    state change.
 2. Preserve user work. A dirty submodule is evidence to report, not a reason to
    reset, stash, discard, or overwrite it.
-3. Do not fetch from the network or ask for credentials as part of a normal
-   preflight. Report unavailable remotes or missing private checkouts as a
-   boundary, then continue with checks that can run locally.
+3. Keep the normal integration preflight local. Only the remote sync workflow
+   fetches, when the user asks to sync with remotes. When one repository is
+   missing or has an access problem, report it and continue with the others.
 4. Read the project's agent instructions (`AGENTS.md`, `CLAUDE.md`) and
    architecture docs before judging a cross-layer change. They define which
    repositories exist, which are public or private, which deploy
@@ -69,6 +70,7 @@ commit writing.
 Trigger for requests such as:
 
 - "check whether this change is safe to commit" (across repos)
+- "sync everything with the remote"
 - "sync / bump the submodule"
 - "I've made changes in two repos, help me wrap it up"
 - "prepare the release / integration check"
@@ -80,6 +82,29 @@ Do not trigger for an isolated code edit or a normal one-repo commit unless the
 user also asks for repository coordination.
 
 ## Workflow
+
+### Sync with remotes
+
+1. From the workspace root, run
+   `python3 <repo-orchestrator-skill>/scripts/remote_sync_preflight.py --fetch`.
+   It covers the root and its configured submodules; add `--also <dir>` for each
+   nested independent repository. It fetches each current branch's upstream
+   concurrently and prints one row per repository with branch state,
+   ahead/behind counts, and local changes that overlap incoming files. `paths`
+   uses Git's two-column status: `M ` staged, ` M` unstaged, `??` untracked.
+   Without `--fetch` it reads local refs only.
+2. On an authentication failure, let the user refresh their credentials or
+   fetch with the Git client they normally use, then rerun without `--fetch` to
+   read the refreshed refs. Continue with the other repositories meanwhile.
+3. Process `can-fast-forward` rows from parent to child. Confirm the branch is
+   still the one reported, then run
+   `git -C <repo> -c submodule.recurse=false merge --ff-only --no-autostash --no-overwrite-ignore '@{upstream}'`.
+   If the parent advances, rerun the local preflight before its children. Treat
+   an overlap or a Git refusal as a blocker and leave the index and worktree
+   alone. Leave ahead, diverged, detached and unavailable branches to the user.
+   Stashes, commits, pushes and pointer bumps still need explicit authorization.
+4. Rerun without `--fetch`, check `git submodule status --recursive` for pointer
+   drift, and report the verified outcomes and remaining blockers.
 
 ### 1. Discover the repository graph
 

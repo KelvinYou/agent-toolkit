@@ -19,7 +19,9 @@ fires in every project. Format (see hooks/README.md):
 
 Changed files = uncommitted modified/untracked files whose mtime is at or after
 the session transcript's creation, plus every file in commits made since then
-(a commit must not skip the gate). A check runs when any changed file matches
+(a commit must not skip the gate). Only files this session edited, or named in a
+Bash command, are kept, so another session in the same checkout does not trip
+this one's gate. A check runs when any changed file matches
 one of its `paths` and none of its `exclude` globs. `guard_tests` (optional)
 scans lines added to matching files for new skip/only/xfail markers.
 
@@ -37,7 +39,7 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional, Sequence, Tuple, Union
+from typing import List, Optional, Sequence, Set, Tuple, Union
 
 CONFIG_REL = Path(".claude") / "verify-hook.json"
 DEFAULT_TIMEOUT_SECONDS = 90
@@ -152,8 +154,48 @@ def _git(args: Sequence[str], cwd: Path) -> Tuple[int, str]:
         return 1, ""
 
 
-def changed_files(project: Path, since: float) -> Tuple[Optional[Path], List[str]]:
-    """(git toplevel, project-relative paths touched this session)."""
+EDIT_TOOLS = {"Edit": "file_path", "Write": "file_path", "MultiEdit": "file_path",
+              "NotebookEdit": "notebook_path"}
+
+
+def session_activity(transcript: Optional[str], project: Path) -> Optional[Tuple[Set[str], str]]:
+    """(project-relative paths this session's edit tools named, all its Bash commands
+    joined), or None when the transcript cannot be read. Edits made by subagents live in
+    their own transcripts and are not seen here."""
+    if not transcript:
+        return None
+    try:
+        lines = Path(transcript).read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return None
+    edited, commands = set(), []
+    for line in lines:
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(entry, dict) or entry.get("type") != "assistant":
+            continue
+        content = (entry.get("message") or {}).get("content")
+        for block in content if isinstance(content, list) else []:
+            if not isinstance(block, dict) or block.get("type") != "tool_use":
+                continue
+            inputs, name = block.get("input") or {}, block.get("name")
+            if name in EDIT_TOOLS and isinstance(inputs.get(EDIT_TOOLS[name]), str):
+                try:
+                    edited.add(Path(inputs[EDIT_TOOLS[name]]).resolve().relative_to(project).as_posix())
+                except ValueError:
+                    continue
+            elif name == "Bash" and isinstance(inputs.get("command"), str):
+                commands.append(inputs["command"])
+    return edited, "\n".join(commands)
+
+
+def changed_files(project: Path, since: float,
+                  transcript: Optional[str] = None) -> Tuple[Optional[Path], List[str]]:
+    """(git toplevel, project-relative paths touched this session). Missed by design, the
+    price of not blaming other sessions: a file changed only by a script this session ran
+    without naming it, or named in Bash relative to a `cd`."""
     code, top = _git(["rev-parse", "--show-toplevel"], project)
     if code != 0 or not top.strip():
         return None, []
@@ -177,6 +219,10 @@ def changed_files(project: Path, since: float) -> Tuple[Optional[Path], List[str
             out.append(p.relative_to(project).as_posix())
         except ValueError:
             continue  # outside the project directory
+    activity = session_activity(transcript, project)
+    if activity is not None:
+        edited, commands = activity
+        out = [rel for rel in out if rel in edited or rel in commands]
     return top_path, sorted(out)
 
 
@@ -243,7 +289,7 @@ def main() -> int:
         print(f"verify-hook: ignoring invalid {CONFIG_REL}: {exc}", file=sys.stderr)
         return 0
 
-    _, paths = changed_files(project, since)
+    _, paths = changed_files(project, since, event.get("transcript_path"))
     if not paths:
         return 0
 
